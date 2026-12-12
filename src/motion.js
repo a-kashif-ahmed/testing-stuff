@@ -20,7 +20,7 @@ export function initMotion() {
     $$('a[href^="#"]').forEach(a => on(a, 'click', e => {
       const h = a.getAttribute('href'); if (h.length < 2) return;
       const el = $(h); if (!el) return;
-      e.preventDefault(); lenis.scrollTo(el, { offset: -24 }); closeMenu();
+      e.preventDefault(); closeMenu(); lenis.scrollTo(el, { offset: -24 });
     }));
   }
   const onScroll = fn => { lenis ? off.push(lenis.on('scroll', fn)) : on(window, 'scroll', fn, { passive: true }); fn(); };
@@ -65,7 +65,7 @@ export function initMotion() {
   });
 
   /* Mobile menu */
-  const menu = $('.menu'), openBtn = $('.nav__menu-btn'), closeBtn = $('.menu__close');
+  const menu = $('.menu'), openBtn = $('.nav__links .nav__menu-btn'), closeBtn = $('.menu__close');
   function openMenu() { menu.classList.add('is-open'); document.body.classList.add('menu-open'); openBtn.setAttribute('aria-expanded', 'true'); lenis?.stop(); closeBtn.focus(); }
   function closeMenu() { if (!menu.classList.contains('is-open')) return; menu.classList.remove('is-open'); document.body.classList.remove('menu-open'); openBtn.setAttribute('aria-expanded', 'false'); lenis?.start(); openBtn.focus(); }
   on(openBtn, 'click', openMenu); on(closeBtn, 'click', closeMenu);
