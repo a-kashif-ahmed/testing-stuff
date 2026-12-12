@@ -168,26 +168,26 @@ export function initMotion() {
     }
   }
 
-  /* Contact form */
-  const form = $('.form');
-  if (form) {
-    $$('button.chip', form).forEach(b => on(b, 'click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true')));
-    on(form, 'submit', e => {
-      e.preventDefault(); let ok = true;
-      $$('.field[data-required]', form).forEach(f => {
-        const i = $('.input', f), v = i.value.trim();
-        const bad = !v || (i.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
-        f.classList.toggle('is-error', bad); i.setAttribute('aria-invalid', bad ? 'true' : 'false');
-        if (bad && ok) { i.focus(); ok = false; }
-      });
-      if (ok) {
-        const d = new FormData(form);
-        const types = $$('button.chip[aria-pressed="true"]', form).map(b => b.textContent).join(', ');
-        location.href = `mailto:flowlensaas@gmail.com?subject=${encodeURIComponent('New project - ' + d.get('name'))}&body=${encodeURIComponent(`${d.get('message')}\n\nNeed: ${types}\nReply to: ${d.get('email')}`)}`;
-        form.classList.add('is-sent');
-      }
-    });
-  }
+  // /* Contact form */
+  // const form = $('.form');
+  // if (form) {
+  //   $$('button.chip', form).forEach(b => on(b, 'click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true')));
+  //   on(form, 'submit', e => {
+  //     e.preventDefault(); let ok = true;
+  //     $$('.field[data-required]', form).forEach(f => {
+  //       const i = $('.input', f), v = i.value.trim();
+  //       const bad = !v || (i.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+  //       f.classList.toggle('is-error', bad); i.setAttribute('aria-invalid', bad ? 'true' : 'false');
+  //       if (bad && ok) { i.focus(); ok = false; }
+  //     });
+  //     if (ok) {
+  //       const d = new FormData(form);
+  //       const types = $$('button.chip[aria-pressed="true"]', form).map(b => b.textContent).join(', ');
+  //       location.href = `mailto:flowlensaas@gmail.com?subject=${encodeURIComponent('New project - ' + d.get('name'))}&body=${encodeURIComponent(`${d.get('message')}\n\nNeed: ${types}\nReply to: ${d.get('email')}`)}`;
+  //       form.classList.add('is-sent');
+  //     }
+  //   });
+  // }
 
   /* Page transition: comet sweep */
   const sweep = $('.sweep');

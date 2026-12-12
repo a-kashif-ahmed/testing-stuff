@@ -344,9 +344,10 @@ export function Contact() {
           </a>
         </div>
 
-        <form className="form" noValidate onSubmit={handleSubmit}>
+        <form className={`form ${status === "success" ? "is-sent" : ""}`} noValidate onSubmit={handleSubmit}>
 
-          <div className="field" data-required="">
+          <div className={`field ${errors.name ? "is-error" : ""}`}>
+
             <label htmlFor="f-name">Name</label>
 
             <input
@@ -367,7 +368,8 @@ export function Contact() {
             )}
           </div>
 
-          <div className="field" data-required="">
+          <div className={`field ${errors.email ? "is-error" : ""}`}>
+
             <label htmlFor="f-email">Email</label>
 
             <input
@@ -400,7 +402,7 @@ export function Contact() {
                   className={`chip ${service === item ? "active" : ""}`}
                   aria-pressed={service === item}
                   onClick={() => setService(item)}
-                  disabled={loading}
+                  
                 >
                   {item}
                 </button>
@@ -408,7 +410,7 @@ export function Contact() {
             </div>
           </fieldset>
 
-          <div className="field" data-required="">
+          <div className={`field ${errors.message ? "is-error" : ""}`}>
             <label htmlFor="f-msg">What are you building?</label>
 
             <textarea
@@ -426,6 +428,11 @@ export function Contact() {
             {errors.message && (
               <span className="field__error">{errors.message}</span>
             )}
+            {status === "error" && (
+  <p role="alert" className="form__error">
+    Something went wrong. Please try again or email us directly.
+  </p>
+)}
           </div>
 
           <div

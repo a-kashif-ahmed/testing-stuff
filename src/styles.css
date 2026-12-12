@@ -57,6 +57,7 @@
   --dur-enter: 360ms;
   --stagger: 60ms;
 }
+.form__error { font-size: 13px; color: #F0A3A3; margin: 0; }
 
 /* Stoic & Space - site styles. Depends on tokens.css */
 *, *::before, *::after { box-sizing: border-box; }
